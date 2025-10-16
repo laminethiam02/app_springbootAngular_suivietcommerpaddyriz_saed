@@ -1,0 +1,180 @@
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Ajouter une commercialisation</h3>
+                </div>
+                <div class="card-body">
+                    <form [formGroup]="commercialisationForm" (ngSubmit)="onSubmit()">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="dateVente">Date de vente *</label>
+                                    <input
+                                            type="date"
+                                            id="dateVente"
+                                            formControlName="dateVente"
+                                            class="form-control"
+                                            [class.is-invalid]="commercialisationForm.get('dateVente')?.invalid && commercialisationForm.get('dateVente')?.touched">
+                                    <div class="invalid-feedback" *ngIf="commercialisationForm.get('dateVente')?.errors?.['required']">
+                                        La date est obligatoire
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="acheteurId">Acheteur *</label>
+                                    <select
+                                            id="acheteurId"
+                                            formControlName="acheteurId"
+                                            class="form-control"
+                                            [class.is-invalid]="commercialisationForm.get('acheteurId')?.invalid && commercialisationForm.get('acheteurId')?.touched">
+                                        <option value="">Sélectionnez un acheteur</option>
+                                        <option *ngFor="let acheteur of acheteurs" [value]="acheteur.id">{{ acheteur.nom }}</option>
+                                    </select>
+                                    <div class="invalid-feedback" *ngIf="commercialisationForm.get('acheteurId')?.errors?.['required']">
+                                        L'acheteur est obligatoire
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="quantiteVendue">Quantité vendue (kg) *</label>
+                                    <input
+                                            type="number"
+                                            id="quantiteVendue"
+                                            formControlName="quantiteVendue"
+                                            class="form-control"
+                                            [class.is-invalid]="commercialisationForm.get('quantiteVendue')?.invalid && commercialisationForm.get('quantiteVendue')?.touched"
+                                            placeholder="Entrez la quantité vendue"
+                                            step="0.01"
+                                            min="0">
+                                    <div class="invalid-feedback" *ngIf="commercialisationForm.get('quantiteVendue')?.errors?.['required']">
+                                        La quantité est obligatoire
+                                    </div>
+                                    <div class="invalid-feedback" *ngIf="commercialisationForm.get('quantiteVendue')?.errors?.['min']">
+                                        La quantité doit être positive
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="prixVente">Prix de vente (FCFA) *</label>
+                                    <input
+                                            type="number"
+                                            id="prixVente"
+                                            formControlName="prixVente"
+                                            class="form-control"
+                                            [class.is-invalid]="commercialisationForm.get('prixVente')?.invalid && commercialisationForm.get('prixVente')?.touched"
+                                            placeholder="Entrez le prix de vente"
+                                            step="0.01"
+                                            min="0">
+                                    <div class="invalid-feedback" *ngIf="commercialisationForm.get('prixVente')?.errors?.['required']">
+                                        Le prix de vente est obligatoire
+                                    </div>
+                                    <div class="invalid-feedback" *ngIf="commercialisationForm.get('prixVente')?.errors?.['min']">
+                                        Le prix de vente doit être positif
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="modePaiement">Mode de paiement *</label>
+                                    <select
+                                            id="modePaiement"
+                                            formControlName="modePaiement"
+                                            class="form-control"
+                                            [class.is-invalid]="commercialisationForm.get('modePaiement')?.invalid && commercialisationForm.get('modePaiement')?.touched">
+                                        <option value="">Sélectionnez le mode de paiement</option>
+                                        <option value="ESPECES">Espèces</option>
+                                        <option value="CHEQUE">Chèque</option>
+                                        <option value="VIREMENT">Virement</option>
+                                        <option value="CREDIT">Crédit</option>
+                                    </select>
+                                    <div class="invalid-feedback" *ngIf="commercialisationForm.get('modePaiement')?.errors?.['required']">
+                                        Le mode de paiement est obligatoire
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="statut">Statut *</label>
+                                    <select
+                                            id="statut"
+                                            formControlName="statut"
+                                            class="form-control"
+                                            [class.is-invalid]="commercialisationForm.get('statut')?.invalid && commercialisationForm.get('statut')?.touched">
+                                        <option value="">Sélectionnez le statut</option>
+                                        <option value="EN_ATTENTE">En attente</option>
+                                        <option value="CONFIRME">Confirmé</option>
+                                        <option value="LIVRE">Livré</option>
+                                        <option value="ANNULE">Annulé</option>
+                                    </select>
+                                    <div class="invalid-feedback" *ngIf="commercialisationForm.get('statut')?.errors?.['required']">
+                                        Le statut est obligatoire
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="paddyId">Paddy vendu</label>
+                                    <select
+                                            id="paddyId"
+                                            formControlName="paddyId"
+                                            class="form-control">
+                                        <option value="">Sélectionnez un paddy (optionnel)</option>
+                                        <option *ngFor="let paddy of paddies" [value]="paddy.id">
+                                            {{ paddy.producteurNom }} - {{ paddy.quantite }}kg - {{ paddy.qualite }}
+                                        </option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="rizBlancId">Riz blanc vendu</label>
+                                    <select
+                                            id="rizBlancId"
+                                            formControlName="rizBlancId"
+                                            class="form-control">
+                                        <option value="">Sélectionnez du riz blanc (optionnel)</option>
+                                        <option *ngFor="let rizBlanc of rizBlancs" [value]="rizBlanc.id">
+                                            {{ rizBlanc.quantite }}kg - {{ rizBlanc.qualite }}
+                                        </option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info">
+                            <small>Note: Vous devez sélectionner soit un paddy, soit du riz blanc, ou les deux.</small>
+                        </div>
+
+                        <div class="alert alert-danger" *ngIf="error">
+                            {{ error }}
+                        </div>
+
+                        <div class="form-group text-right">
+                            <button type="button" class="btn btn-secondary mr-2" (click)="onCancel()">
+                                Annuler
+                            </button>
+                            <button type="submit" class="btn btn-primary" [disabled]="commercialisationForm.invalid || loading">
+                                <span *ngIf="loading" class="spinner-border spinner-border-sm mr-2"></span>
+                                Créer la commercialisation
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,102 @@
+@startuml
+
+class Zone {
+  - id: Long
+  - code: String
+  - nom: String
+  - superficieTotale: BigDecimal
+}
+
+class Producteur {
+  - id: Long
+  - nom: String
+  - prenom: String
+  - CIN: String
+  - localisation: String
+}
+
+class Transformateur {
+  <<abstract>>
+  - id: Long
+  - nom: String
+  - localisation: String
+}
+
+class Rizerie {
+  - numeroLicence: String
+  - capacite: BigDecimal
+}
+
+class UDA {
+  - numeroEnregistrement: String
+  - nomPresident: String
+  - nombreMembres: Integer
+}
+
+class Paddy {
+  - id: Long
+  - quantite: BigDecimal
+  - prixAchat: BigDecimal
+  - dateProduction: Date
+  - qualite: String
+  - humidite: BigDecimal
+}
+
+class RizBlanc {
+  - id: Long
+  - quantite: BigDecimal
+  - prixAchat: BigDecimal
+  - dateTransformation: Date
+  - qualite: String
+  - tauxBrisure: BigDecimal
+}
+
+class Transformation {
+  - id: Long
+  - dateTransformation: Date
+  - quantitePaddyUtilise: BigDecimal
+  - quantiteRizBlancObtenu: BigDecimal
+  - coefficientTransformation: BigDecimal
+  - rendement: BigDecimal
+  - observations: String
+}
+
+class Acheteur {
+  - id: Long
+  - nom: String
+  - type: String
+  - contact: String
+  - localisation: String
+}
+
+class Commercialisation {
+  - id: Long
+  - dateVente: Date
+  - quantiteVendue: BigDecimal
+  - prixVente: BigDecimal
+  - modePaiement: String
+  - statut: String
+}
+
+' Relations avec cardinalités
+Zone ||--o{ Producteur : "se trouve dans"
+Zone ||--o{ Transformateur : "se trouve dans"
+
+Transformateur ||--o{ Transformation : "effectue"
+
+Producteur ||--o{ Paddy : "produit"
+
+Paddy ||--o{ Transformation : "est transformé dans"
+Transformation ||--|| RizBlanc : "produit"
+
+Paddy ||--o{ Commercialisation : "est vendu via"
+RizBlanc ||--o{ Commercialisation : "est vendu via"
+Acheteur ||--o{ Commercialisation : "achète via"
+
+Commercialisation }|--|| Acheteur : "destiné à"
+
+' Héritage
+Transformateur <|-- Rizerie
+Transformateur <|-- UDA
+
+@enduml

@@ -1,0 +1,87 @@
+<nav [class]="isCollapsed ? 'sidebar collapsed' : 'sidebar'" id="sidebar">
+    <div class="sidebar-header">
+        <h3>SAED</h3>
+        <button class="btn btn-sm btn-outline-secondary" (click)="toggleSidebar()">
+            <i class="fas" [class.fa-chevron-left]="!isCollapsed" [class.fa-chevron-right]="isCollapsed"></i>
+        </button>
+    </div>
+
+    <ul class="list-unstyled components">
+        <li>
+            <a routerLink="/dashboard" routerLinkActive="active">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Tableau de bord</span>
+            </a>
+        </li>
+
+
+        <li>
+            <a routerLink="/zones" routerLinkActive="active">
+                <i class="fas fa-map-marked-alt"></i>
+                <span>Zones</span>
+            </a>
+        </li>
+
+
+        <li>
+            <a routerLink="/producteurs" routerLinkActive="active">
+                <i class="fas fa-users"></i>
+                <span>Producteurs</span>
+            </a>
+        </li>
+        <li>
+            <a routerLink="/paddies" routerLinkActive="active">
+                <i class="fas fa-seedling"></i>
+                <span>Paddies</span>
+            </a>
+        </li>
+
+
+        <li>
+            <a routerLink="/transformateurs" routerLinkActive="active">
+                <i class="fas fa-industry"></i>
+                <span>Transformateurs</span>
+            </a>
+        </li>
+        <li>
+            <a routerLink="/rizeries" routerLinkActive="active">
+                <i class="fas fa-warehouse"></i>
+                <span>Rizeries</span>
+            </a>
+        </li>
+        <li>
+            <a routerLink="/udas" routerLinkActive="active">
+                <i class="fas fa-handshake"></i>
+                <span>UDAs</span>
+            </a>
+        </li>
+
+
+        <li>
+            <a routerLink="/transformations" routerLinkActive="active">
+                <i class="fas fa-cogs"></i>
+                <span>Transformations</span>
+            </a>
+        </li>
+        <li>
+            <a routerLink="/rizblanc" routerLinkActive="active">
+                <i class="fas fa-weight"></i>
+                <span>Riz Blanc</span>
+            </a>
+        </li>
+
+
+        <li>
+            <a routerLink="/acheteurs" routerLinkActive="active">
+                <i class="fas fa-user-tie"></i>
+                <span>Acheteurs</span>
+            </a>
+        </li>
+        <li>
+            <a routerLink="/commercialisations" routerLinkActive="active">
+                <i class="fas fa-shopping-cart"></i>
+                <span>Commercialisations</span>
+            </a>
+        </li>
+    </ul>
+</nav>

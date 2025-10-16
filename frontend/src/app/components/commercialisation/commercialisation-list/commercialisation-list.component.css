@@ -1,0 +1,49 @@
+.card {
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.table th {
+    border-top: none;
+    font-weight: 600;
+}
+
+.btn-group-sm > .btn {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+}
+
+.badge {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+}
+
+.badge-en-attente {
+    background-color: #ffc107;
+    color: #212529;
+}
+
+.badge-confirme {
+    background-color: #28a745;
+    color: white;
+}
+
+.badge-livre {
+    background-color: #17a2b8;
+    color: white;
+}
+
+.badge-annule {
+    background-color: #dc3545;
+    color: white;
+}
+
+@media (max-width: 768px) {
+    .btn-group {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .btn-group .btn {
+        margin-bottom: 0.25rem;
+    }
+}

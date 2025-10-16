@@ -1,0 +1,83 @@
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h3 class="card-title mb-0">Liste des rizeries</h3>
+                    <button class="btn btn-primary" (click)="onAdd()">
+                        <i class="fas fa-plus mr-2"></i>Ajouter une rizerie
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <div class="input-group">
+                                <input
+                                        type="text"
+                                        class="form-control"
+                                        placeholder="Rechercher une rizerie..."
+                                        [(ngModel)]="searchTerm"
+                                        (keyup.enter)="onSearch()">
+                                <div class="input-group-append">
+                                    <button class="btn btn-outline-secondary" type="button" (click)="onSearch()">
+                                        <i class="fas fa-search"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-danger" *ngIf="error">
+                        {{ error }}
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-striped table-bordered">
+                            <thead class="thead-dark">
+                            <tr>
+                                <th>Nom</th>
+                                <th>Localisation</th>
+                                <th>Numéro de licence</th>
+                                <th>Capacité (tonnes)</th>
+                                <th>Zone</th>
+                                <th>Actions</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr *ngIf="loading">
+                                <td colspan="6" class="text-center">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="sr-only">Chargement...</span>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr *ngFor="let rizerie of rizeries">
+                                <td>{{ rizerie.nom }}</td>
+                                <td>{{ rizerie.localisation }}</td>
+                                <td>{{ rizerie.numeroLicence }}</td>
+                                <td>{{ rizerie.capacite | number:'1.2-2' }}</td>
+                                <td>{{ rizerie.zoneNom }}</td>
+                                <td>
+                                    <div class="btn-group btn-group-sm">
+                                        <button class="btn btn-warning mr-1" (click)="onEdit(rizerie.id!)">
+                                            <i class="fas fa-edit"></i> Modifier
+                                        </button>
+                                        <button class="btn btn-danger" (click)="onDelete(rizerie.id!)">
+                                            <i class="fas fa-trash"></i> Supprimer
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr *ngIf="rizeries.length === 0 && !loading">
+                                <td colspan="6" class="text-center">
+                                    Aucune rizerie trouvée
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

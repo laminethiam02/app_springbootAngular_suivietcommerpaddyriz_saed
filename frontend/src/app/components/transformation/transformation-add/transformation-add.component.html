@@ -1,0 +1,174 @@
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Ajouter une nouvelle transformation</h3>
+                </div>
+                <div class="card-body">
+                    <form [formGroup]="transformationForm" (ngSubmit)="onSubmit()">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="dateTransformation">Date de transformation *</label>
+                                    <input
+                                            type="date"
+                                            id="dateTransformation"
+                                            formControlName="dateTransformation"
+                                            class="form-control"
+                                            [class.is-invalid]="transformationForm.get('dateTransformation')?.invalid && transformationForm.get('dateTransformation')?.touched">
+                                    <div class="invalid-feedback" *ngIf="transformationForm.get('dateTransformation')?.errors?.['required']">
+                                        La date est obligatoire
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="transformateurId">Transformateur *</label>
+                                    <select
+                                            id="transformateurId"
+                                            formControlName="transformateurId"
+                                            class="form-control"
+                                            [class.is-invalid]="transformationForm.get('transformateurId')?.invalid && transformationForm.get('transformateurId')?.touched">
+                                        <option value="">Sélectionnez un transformateur</option>
+                                        <option *ngFor="let transformateur of transformateurs" [value]="transformateur.id">{{ transformateur.nom }}</option>
+                                    </select>
+                                    <div class="invalid-feedback" *ngIf="transformationForm.get('transformateurId')?.errors?.['required']">
+                                        Le transformateur est obligatoire
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="quantitePaddyUtilise">Quantité paddy utilisée (kg) *</label>
+                                    <input
+                                            type="number"
+                                            id="quantitePaddyUtilise"
+                                            formControlName="quantitePaddyUtilise"
+                                            class="form-control"
+                                            [class.is-invalid]="transformationForm.get('quantitePaddyUtilise')?.invalid && transformationForm.get('quantitePaddyUtilise')?.touched"
+                                            placeholder="Entrez la quantité de paddy utilisée"
+                                            step="0.01"
+                                            min="0">
+                                    <div class="invalid-feedback" *ngIf="transformationForm.get('quantitePaddyUtilise')?.errors?.['required']">
+                                        La quantité est obligatoire
+                                    </div>
+                                    <div class="invalid-feedback" *ngIf="transformationForm.get('quantitePaddyUtilise')?.errors?.['min']">
+                                        La quantité doit être positive
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="quantiteRizBlancObtenu">Quantité riz blanc obtenue (kg) *</label>
+                                    <input
+                                            type="number"
+                                            id="quantiteRizBlancObtenu"
+                                            formControlName="quantiteRizBlancObtenu"
+                                            class="form-control"
+                                            [class.is-invalid]="transformationForm.get('quantiteRizBlancObtenu')?.invalid && transformationForm.get('quantiteRizBlancObtenu')?.touched"
+                                            placeholder="Entrez la quantité de riz blanc obtenue"
+                                            step="0.01"
+                                            min="0">
+                                    <div class="invalid-feedback" *ngIf="transformationForm.get('quantiteRizBlancObtenu')?.errors?.['required']">
+                                        La quantité est obligatoire
+                                    </div>
+                                    <div class="invalid-feedback" *ngIf="transformationForm.get('quantiteRizBlancObtenu')?.errors?.['min']">
+                                        La quantité doit être positive
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="coefficientTransformation">Coefficient de transformation *</label>
+                                    <input
+                                            type="number"
+                                            id="coefficientTransformation"
+                                            formControlName="coefficientTransformation"
+                                            class="form-control"
+                                            [class.is-invalid]="transformationForm.get('coefficientTransformation')?.invalid && transformationForm.get('coefficientTransformation')?.touched"
+                                            placeholder="Entrez le coefficient de transformation"
+                                            step="0.001"
+                                            min="0">
+                                    <div class="invalid-feedback" *ngIf="transformationForm.get('coefficientTransformation')?.errors?.['required']">
+                                        Le coefficient est obligatoire
+                                    </div>
+                                    <div class="invalid-feedback" *ngIf="transformationForm.get('coefficientTransformation')?.errors?.['min']">
+                                        Le coefficient doit être positif
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="rendement">Rendement (%) *</label>
+                                    <input
+                                            type="number"
+                                            id="rendement"
+                                            formControlName="rendement"
+                                            class="form-control"
+                                            [class.is-invalid]="transformationForm.get('rendement')?.invalid && transformationForm.get('rendement')?.touched"
+                                            placeholder="Entrez le rendement"
+                                            step="0.01"
+                                            min="0">
+                                    <div class="invalid-feedback" *ngIf="transformationForm.get('rendement')?.errors?.['required']">
+                                        Le rendement est obligatoire
+                                    </div>
+                                    <div class="invalid-feedback" *ngIf="transformationForm.get('rendement')?.errors?.['min']">
+                                        Le rendement doit être positif
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="paddyId">Paddy utilisé *</label>
+                            <select
+                                    id="paddyId"
+                                    formControlName="paddyId"
+                                    class="form-control"
+                                    [class.is-invalid]="transformationForm.get('paddyId')?.invalid && transformationForm.get('paddyId')?.touched">
+                                <option value="">Sélectionnez un paddy</option>
+                                <option *ngFor="let paddy of paddies" [value]="paddy.id">
+                                    {{ paddy.producteurNom }} - {{ paddy.quantite }}kg - {{ paddy.qualite }}
+                                </option>
+                            </select>
+                            <div class="invalid-feedback" *ngIf="transformationForm.get('paddyId')?.errors?.['required']">
+                                Le paddy est obligatoire
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="observations">Observations</label>
+                            <textarea
+                                    id="observations"
+                                    formControlName="observations"
+                                    class="form-control"
+                                    rows="3"
+                                    placeholder="Entrez des observations éventuelles"></textarea>
+                        </div>
+
+                        <div class="alert alert-danger" *ngIf="error">
+                            {{ error }}
+                        </div>
+
+                        <div class="form-group text-right">
+                            <button type="button" class="btn btn-secondary mr-2" (click)="onCancel()">
+                                Annuler
+                            </button>
+                            <button type="submit" class="btn btn-primary" [disabled]="transformationForm.invalid || loading">
+                                <span *ngIf="loading" class="spinner-border spinner-border-sm mr-2"></span>
+                                Créer la transformation
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
